@@ -1,0 +1,169 @@
+ttw bulletshowsinslide v1.5 - see the round in the chamber (TTWVR)
+==================================================================
+
+For Tale of Two Wastelands VR (TTWVR 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 "TTWVR RT" or 1.1.7). Your guns now show what is in the chamber:
+ - a live round while one is chambered, and nothing when the gun is empty
+ - only the spent case after a shot (hand-cycled rifles), until you work the bolt
+ - the round / case rides back with the bolt (extractor) and is ejected at the end of the pull
+ - the next round appears at the bolt face as the bolt goes forward and rides into the chamber
+ - press-check: pull the bolt / charging handle part way and let go - the round stays chambered and is not wasted
+
+Bolt feel (NVSE plugin, settings in NVSE\Plugins\BulletShowsInSlide.ini):
+ - the round is only cycled near the end of the pull (TTWVR: 60%, here 95%), so a press-check does not eject it
+ - the bolt springs shut in 0.25 s instead of snapping shut (0.07 s)
+ - fix for bolts that stood still for most of the pull and then jumped back (e.g. the Sniper Rifle)
+
+WORKS ON (vanilla / TTW models, every weapon-mod version)
+ Bolt-action rifles: Sniper Rifle, Christine's COS Silencer Rifle, Gobi Campaign Scout Rifle, Victory Rifle,
+   Reservist's Rifle, Varmint Rifle, Ratslayer, Hunting Rifle, Boone's Scoped Hunting Rifle, Paciencia, .32 Rifle,
+   Ol' Painless, Anti-Materiel Rifle (incl. GRA)
+ Lever-action rifles: Cowboy Repeater, La Longue Carabine, Lever-Action Rifle, Lincoln's Repeater, Backwater Rifle,
+   Trail Carbine, Brush Gun, Medicine Stick
+ Semi-automatic rifles: Service Rifle, Survivalist's Rifle, Marksman Carbine, All-American, Battle Rifle, This Machine
+ Automatic rifles / machine guns: Assault Carbine (incl. GRA, Lily's), Assault Rifle (incl. Alloy Steel, Montgomery's,
+   Wanda), Infiltrator, Perforator, Chinese Assault Rifle (incl. Dragoon, Jericho's, Xuanlong), Automatic Rifle,
+   Light Machine Gun, Bozar
+ Submachine guns: 10mm Submachine Gun (incl. Alloy Steel, Sleepytyme, Sydney's), 12.7mm Submachine Gun (incl. GRA),
+   Silenced .22 SMG
+ Shotguns: Hunting Shotgun, Dinner Bell, Combat Shotgun, Alloy Steel Combat Shotgun, Charon's Combat Shotgun,
+   The Terrible Shotgun, Riot Shotgun
+ Pistols: 10mm Pistol (all versions incl. Weathered, Silenced, Alloy Steel, the companions' and uniques), Chinese
+   Pistol, Zhu-Rong v418, Chinese Dragoon Pistol, 9mm Pistol, Maria, .45 Auto Pistol, A Light Shining in Darkness,
+   Follows-Chalk's .45 Auto Pistol, Silenced .22 Pistol
+
+Gun notes:
+ - Sniper Rifles, Trail Carbine, Brush Guns: an opening was cut into the receiver to see the chamber through.
+ - Guns whose ejection port was only a closed recess (Assault Rifle / Infiltrator, Chinese Assault Rifle, Automatic
+   Rifle, 12.7mm SMG, 10mm SMG, .22 SMG, Light Machine Gun): the port is opened and closed by a cover that slides
+   back with the gun's own charging handle. The Bozar's own handle plate is its cover.
+ - 10mm SMG: the port cover opens as you turn (or pull) the bolt bar.
+ - Combat Shotguns: the plate on the rear right of the receiver (where the shell ejects) is now the hand-worked
+   slide. Grab its knob and pull it back to cycle / press-check; it slides under a fixed cover piece and opens a
+   window onto the chambered shell. The hidden lever by the drum is no longer used (TTWVR Data Merge required for
+   its grab zone).
+
+DOES NOT WORK ON (and why)
+ - 12.7mm Pistol, Li'l Devil: solid receiver, no port or opening to see inside.
+ - Revolvers (.357, .44, Hunting Revolver, Ranger Sequoia, Police Pistol, .32 Pistol and uniques): the rounds sit in
+   the cylinder, already in view when it swings out.
+ - Break-action / single-shot guns (Single Shotgun, Caravan / Sawed-Off / Double-Barrel Shotguns, That Gun, 5.56mm
+   Pistol, Flare Gun, Grenade Rifles): you load them by hand in plain view.
+ - Lever-Action Shotgun: the shells already show while reloading.
+ - Open-bolt SMGs (9mm SMG, Vance's 9mm SMG, .45 Auto SMG): the chamber is empty until you pull the trigger.
+ - Belt-fed / rotary guns (Minigun, CZ57 Avenger, Eugene, K9000, FIDO, Grenade Machinegun, Mercy): no chamber to check.
+ - Energy weapons and other non-cartridge weapons (BB guns, Dart Gun, Nail Gun, Railway Rifle, Rock-It Launcher,
+   Grenade Launcher, 25mm Grenade APW).
+
+Laser sights (v1.2): this mod's copies of the vanilla 10mm Pistol laser models use the TTWVR Weapon
+Extender's live laser (beam to what it hits + a dot) instead of the painted beam. Laser on / off: hold the weapon hand's stick click (0.6 s) - TTWVR Weapon Extender's [Laser] settings.
+Without the extender the 10mm laser shows nothing (everything else works the same).
+
+Requirements: xNVSE, TTWVR 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2 (Backpack update), 1.1.9, 1.1.8 (TTWVR RT) or 1.1.7 (the plugin checks the version and does nothing on any other
+TTWVR build), TTWVR Weapon Extender d2026.12.1.0 or newer (REQUIRED: this runtime version applies its mesh changes through the
+Extender's mesh_patches - no replaced game meshes).
+
+Install order: put this mod BELOW (after) TTWVR in MO2's left pane, so it overwrites TTWVR. Its Hunting Shotgun /
+Dinner Bell and 10mm SMG meshes are TTWVR's own meshes with the chambered round added.
+
+Compatibility:
+ - Any texture mod works (no textures are replaced).
+ - Mods that replace these gun meshes will override them (or be overridden) - those guns then need a patch.
+ - Gun and Friends swaps some models at runtime (e.g. the Sniper Rifle family): with GaF's replacers on you get GaF's
+   models without the chambered round (patch planned). Turn the replacer off in GaF's MCM to use these.
+
+Log: Documents\My Games\FalloutNV\BulletShowsInSlide.log
+
+Changes:
+ v1.9: works with TTWVR 1.3.1 hotfix 2 as well as 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
+ v1.8: works with TTWVR 1.3.1 hotfix 1 as well as 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
+ v1.7: works with TTWVR 1.3 hotfix 4 as well as 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
+ v1.6: works with the new TTWVR 1.3 as well as 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
+ v1.5: works with the new TTWVR 1.2 (Backpack update) as well as 1.1.9, 1.1.8 and 1.1.7. Now the RUNTIME version:
+      the gun meshes are patched in memory by the Weapon Extender (mesh_patches.d recipe + small add-on parts) instead
+      of shipping whole edited meshes (40 MB -> under 2 MB, and other mods' meshes are no longer overwritten).
+      Remove the old version (its meshes\ folder) before installing.
+v1.4: works with the new TTWVR 1.1.9 as well as 1.1.8 and 1.1.7 (new plugin DLL only; meshes unchanged).
+ v1.3: works with the new TTWVR 1.1.8 (TTWVR RT) as well as 1.1.7. The Service Rifle (reflex sight), Wanda and
+       Combat Shotgun reflex-sight models get TTWVR Weapon Extender RT's new vanilla collimator sights, and the
+       Infiltrator / 12.7mm SMG laser models its live laser (this mod's copies of those models hid them).
+       Those six sights use the Weapon Extender RT's own textures, so they need that version.
+ v1.2: TTWVR Weapon Extender laser sights on the 10mm Pistol laser models; stovepipe look with TTWVR Gun Jamming.
+ v1.1.2: the Combat Shotgun slide can be grabbed anywhere along it again (v1.1.1 brought back the picky grab spot).
+
+===============================================================================
+Runtime Mesh Patching (TTWVR Weapon Extender) — Conversion & Authoring Notes
+===============================================================================
+
+This package was converted from pre-baked full weapon NIFs into declarative
+runtime recipes for TTWVR Weapon Extender (mesh_patches.d) + small deduplicated
+donor mini-NIFs. No full weapon-mod .nif files are shipped.
+
+Why runtime patching:
+ 1. Composability & zero double-patching:
+    TTWVR Weapon Extender loads all NVSE\Plugins\TTWVR\mesh_patches.d\*.txt
+    files in alphabetical order and appends ops targeting the same
+    [meshes\...\weapon.nif] section onto the original weapon mod's NIF in memory
+    (cached on disk by FNV-1a hash of orig bytes + combined recipe + addon
+    mtime/size).
+    Naming this recipe `zz_bsis_*.txt` guarantees it runs AFTER the base TTWVR
+    patch (`am.txt`, `amaddon.txt`, `gaf.txt`). Both patches compose cleanly:
+    no duplicate holosights/lasers, and base-patch updates take effect
+    automatically without rebuilding BSIS meshes.
+ 2. Zero original weapon geometry redistributed:
+    Only BSIS-authored nodes (BSISChambered, BSISLining, BSISPortWalls,
+    BSISPortCover@*, BSISStovepipe, BSISSlotPlug, BSISPortPatch, ##GaFCSSlide)
+    are stored as minimal standalone donor NIFs under meshes\TTWVR\addons\.
+    (Especially important for Gun and Friends — zero GaF receiver meshes are
+    copied.)
+
+Supported mesh_patches.d operations used here (requires TTWVR Weapon Extender
+with `drop_tris` support):
+ - attach_nif "<parent>" "meshes\\TTWVR\\addons\\<dir>\\<hash>.nif"
+     Attaches all children of the donor NIF's synthetic root NiNode (`AddonRoot`)
+     under `<parent>` (`*` = weapon root). Keep donors deduplicated by hash and
+     include ONLY BSIS-added subtrees (never include base-patch HoloSight/Laser
+     nodes in BSIS donors).
+ - drop_tris "<shape>" "<ranges|*>" [tris=<expected_tris>]
+     Unfolds NiTriStrips -> NiTriShape (skipping degenerate tris a==b||b==c||a==c)
+     and removes the specified 0-based triangle indices (comma-separated
+     inclusive ranges like "32-33,639-651", or "*" to drop all triangles).
+     Always pass `tris=<N>` (the clean triangle count of the target shape) to
+     disambiguate duplicate shape names (e.g. two `Frame:0` shapes) and guard
+     against mesh mismatches.
+ - remove_child "<parent>" "<child>"
+     Detaches a child node/shape before replacing it (e.g. `##CSLever` ->
+     `##GaFCSSlide`, or ACR `Blackout:0`).
+ - rename_node "<old>" "<new>"
+     Renames a node in place (e.g. Atticus `##PullRod` -> `##M14ClassicBolt`).
+ - set_transform "<node>" t=x,y,z [r=9floats] [s=f]
+     Updates local transform (e.g. lowering GaF Combat Shotgun `##CSDrum:0` and
+     `##CSDrum1` by -0.607).
+ - unshare_shader
+     Clones any shared BSShader*Property / BSShaderTextureSet (required if a
+     donor has >1 shape sharing a shader, e.g. dual-barrel `1911Unique.nif`).
+
+How to maintain / add new guns going forward (for authors & coding agents):
+ 1. Prototype on meshes as usual (on top of the base TTWVR-patched meshes),
+    OR author recipe lines directly in `NVSE\Plugins\TTWVR\mesh_patches.d\zz_bsis_<mod>.txt`.
+ 2. To convert prototype NIFs automatically, diff them against the base-patched
+    meshes using `ttwvr-patch-kit/tools/patch_to_recipe.py` (supports `drop_tris`,
+    `split_shape`, `attach_nif`, etc.) — or extract ONLY the BSIS* subtrees into
+    `meshes\TTWVR\addons\BSIS_<mod>\<sha1[:12]>.nif` and emit `drop_tris` for
+    any port-cutout triangle removals.
+    If you edit an existing receiver mesh by adding a few port-wall triangles
+    (like GaF 10mm SMG `SubMachineGun:0`), split the edit into `drop_tris` on
+    the original shape + a tiny `BSISPortPatch` donor NIF containing ONLY the
+    newly added triangles.
+ 3. Verify offline with TTWVR Weapon Extender's `test.exe`:
+      test.exe apply-recipes <orig_mod_dir> <combined_recipe.txt> <out_dir> <combined_addons_dir>
+    Confirm 0 failures, 0 shared shaders, 0 duplicate holosights/lasers, and
+    exact triangle counts.
+ 4. Formatting rules:
+    - Save `mesh_patches.d\*.txt` as UTF-8 WITHOUT BOM (a BOM breaks line 1).
+    - Put `;` comments on their own lines, never inline at the end of an op.
+
+Package contents (runtime format):
+ - NVSE\Plugins\BulletShowsInSlide.dll & BulletShowsInSlide.ini (v1.4)
+ - NVSE\Plugins\TTWVR\mesh_patches.d\zz_bsis_vanilla.txt (164 NIF recipes: 198 attach_nif, 56 drop_tris, 9 remove_child, 7 set_transform)
+ - meshes\TTWVR\addons\BSIS_Vanilla\*.nif (95 deduplicated BSIS-only donors, ~1.6 MB; zero vanilla/TTW/TTWVR receiver geometry redistributed)
+ - NVSE\Plugins\TTWVR\handling.d\zzBulletShowsInSlide.txt & reload-anim.d\zzBulletShowsInSlide.txt (Combat Shotgun ##CSSlide)
