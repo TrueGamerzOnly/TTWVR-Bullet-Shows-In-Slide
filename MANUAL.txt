@@ -1,7 +1,7 @@
 ttw bulletshowsinslide v1.9 - see the round in the chamber (TTWVR)
 ==================================================================
 
-For Tale of Two Wastelands VR (TTWVR 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 "TTWVR RT" or 1.1.7). Your guns now show what is in the chamber:
+For Tale of Two Wastelands VR (TTWVR 1.3.2 hotfix 5, 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 "TTWVR RT" or 1.1.7). Your guns now show what is in the chamber:
  - a live round while one is chambered, and nothing when the gun is empty
  - only the spent case after a shot (hand-cycled rifles), until you work the bolt
  - the round / case rides back with the bolt (extractor) and is ejected at the end of the pull
@@ -58,7 +58,7 @@ Laser sights (v1.2): this mod's copies of the vanilla 10mm Pistol laser models u
 Extender's live laser (beam to what it hits + a dot) instead of the painted beam. Laser on / off: hold the weapon hand's stick click (0.6 s) - TTWVR Weapon Extender's [Laser] settings.
 Without the extender the 10mm laser shows nothing (everything else works the same).
 
-Requirements: xNVSE, TTWVR 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2 (Backpack update), 1.1.9, 1.1.8 (TTWVR RT) or 1.1.7 (the plugin checks the version and does nothing on any other
+Requirements: xNVSE, TTWVR 1.3.2 hotfix 5, 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2 (Backpack update), 1.1.9, 1.1.8 (TTWVR RT) or 1.1.7 (the plugin checks the version and does nothing on any other
 TTWVR build), TTWVR Weapon Extender d2026.12.1.0 or newer (REQUIRED: this runtime version applies its mesh changes through the
 Extender's mesh_patches - no replaced game meshes).
 
@@ -74,6 +74,7 @@ Compatibility:
 Log: Documents\My Games\FalloutNV\BulletShowsInSlide.log
 
 Changes:
+ v1.10: works with TTWVR 1.3.2 hotfix 5 as well as 1.3.1 hotfix 2, 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
  v1.9: works with TTWVR 1.3.1 hotfix 2 as well as 1.3.1 hotfix 1, 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
  v1.8: works with TTWVR 1.3.1 hotfix 1 as well as 1.3 hotfix 4, 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
  v1.7: works with TTWVR 1.3 hotfix 4 as well as 1.3, 1.2, 1.1.9, 1.1.8 and 1.1.7 (new plugin DLL only; mesh recipes unchanged).
